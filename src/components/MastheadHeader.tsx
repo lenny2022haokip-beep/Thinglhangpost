@@ -1,0 +1,213 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Bookmark, Crown, Globe } from "lucide-react";
+import { useNewsPreferences } from "@/context/NewsPreferencesContext";
+import { UI_COPY } from "@/data/i18n";
+import type { Article } from "@/types/news";
+import { pickLang } from "@/data/seed";
+
+interface MastheadHeaderProps {
+  breakingArticles: Article[];
+  onOpenSaved?: () => void;
+  onSelectArticle?: (article: Article) => void;
+}
+
+export function MastheadHeader({
+  breakingArticles,
+  onOpenSaved,
+  onSelectArticle,
+}: MastheadHeaderProps) {
+  const pathname = usePathname();
+  const { lang, toggleLang, savedIds, hasPremiumAccess } = useNewsPreferences();
+  const t = UI_COPY[lang];
+
+  const formattedDate = new Date().toLocaleDateString("en-IN", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  const tickerItems =
+    breakingArticles.length > 0 ? [...breakingArticles, ...breakingArticles] : [];
+
+  return (
+    <header>
+      {/* Unified Broadsheet Nameplate with Left & Right Ear Boxes */}
+      <div
+        className="relative border-b-4 border-double"
+        style={{ backgroundColor: "var(--cream)", borderColor: "var(--border-dark)" }}
+      >
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-2 px-4 py-3 md:grid-cols-12 md:px-6 md:py-3.5">
+          {/* Left Ear Box */}
+          <div className="font-sans-ui flex items-center justify-between border-b pb-2 text-[11px] md:col-span-3 md:block md:border-b-0 md:pb-0">
+            <div>
+              <p className="font-bold tracking-wider uppercase" style={{ color: "var(--ink)" }}>
+                Vol. IV • Hills Edition
+              </p>
+              <p className="font-medium" style={{ color: "var(--muted)" }}>
+                {formattedDate}
+              </p>
+            </div>
+            {/* Mobile language toggle inside top row */}
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="flex items-center gap-1 rounded-sm border px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase md:hidden cursor-pointer"
+              style={{
+                borderColor: lang === "kuki" ? "var(--red)" : "var(--border-dark)",
+                backgroundColor: lang === "kuki" ? "var(--red)" : "var(--paper)",
+                color: lang === "kuki" ? "#ffffff" : "var(--ink)",
+              }}
+            >
+              <Globe className="h-3 w-3" />
+              <span>{lang === "en" ? "Kuki" : "EN"}</span>
+            </button>
+          </div>
+
+          {/* Centered Broadsheet Nameplate */}
+          <div className="text-center md:col-span-6">
+            <Link href="/" className="inline-block">
+              <h1
+                className="font-display text-3xl leading-none font-black tracking-tight sm:text-5xl"
+                style={{ color: "var(--ink)" }}
+              >
+                Thinglhang <span style={{ color: "var(--red)" }}>Post</span>
+              </h1>
+            </Link>
+            <div className="mt-1 flex items-center justify-center gap-2">
+              <span className="hidden h-px w-6 sm:inline-block" style={{ backgroundColor: "var(--gold)" }} />
+              <p className="text-xs font-medium italic sm:text-[13px]" style={{ color: "var(--ink-light)" }}>
+                “{t.tagline}”
+              </p>
+              <span className="hidden h-px w-6 sm:inline-block" style={{ backgroundColor: "var(--gold)" }} />
+            </div>
+          </div>
+
+          {/* Right Ear Box (Desktop) */}
+          <div className="hidden items-center justify-end gap-2 md:col-span-3 md:flex">
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="font-sans-ui flex min-h-[34px] items-center gap-1.5 rounded-sm border px-3 py-1 text-[11px] font-bold tracking-wider uppercase transition-colors cursor-pointer"
+              style={{
+                borderColor: lang === "kuki" ? "var(--red)" : "var(--border-dark)",
+                backgroundColor: lang === "kuki" ? "var(--red)" : "var(--paper)",
+                color: lang === "kuki" ? "#ffffff" : "var(--ink)",
+              }}
+              title="Switch between English and Thadou-Kuki"
+            >
+              <Globe className="h-3.5 w-3.5" />
+              <span>{lang === "en" ? "EN → Kuki" : "Kuki → EN"}</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          className="absolute right-0 -bottom-[6px] left-0 h-[2px]"
+          style={{ backgroundColor: "var(--gold)" }}
+        />
+      </div>
+
+      {/* Breaking Wire Ticker (Aligned inside max-w-6xl, never clips on left) */}
+      {tickerItems.length > 0 && (
+        <div
+          className="border-b"
+          style={{ backgroundColor: "var(--ticker-bg)", borderColor: "#5e1111" }}
+        >
+          <div className="mx-auto flex h-8 max-w-6xl items-center px-4 md:px-6">
+            <div
+              className="font-sans-ui z-10 flex h-full shrink-0 items-center px-3 text-[11px] font-bold tracking-widest uppercase"
+              style={{ backgroundColor: "var(--gold-bright)", color: "#1b1209" }}
+            >
+              {t.breaking}
+            </div>
+            <div className="relative flex-1 overflow-hidden pl-4">
+              <div className="animate-ticker font-sans-ui text-xs font-medium">
+                {tickerItems.map((art, idx) => (
+                  <button
+                    key={`${art.id}-${idx}`}
+                    type="button"
+                    onClick={() => onSelectArticle?.(art)}
+                    className="mr-8 inline-flex items-center gap-2 whitespace-nowrap text-[#faf3e6] hover:underline cursor-pointer"
+                  >
+                    <span style={{ color: "var(--gold-bright)" }}>◆</span>
+                    <span>{pickLang(lang, art.title_en, art.title_kuki)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Sticky Publication Nav Bar */}
+      <nav
+        className="sticky top-0 z-40 h-11 border-b-2"
+        style={{ backgroundColor: "var(--nav-bg)", borderColor: "var(--gold)" }}
+      >
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-3 md:px-6">
+          <div className="flex h-full items-center gap-1 overflow-x-auto no-scrollbar">
+            {[
+              { href: "/", label: t.frontPage },
+              { href: "/sahei", label: t.saheiMagazine },
+              { href: "/sports", label: t.sports },
+              { href: "/jobs", label: t.jobs },
+              { href: "/schemes", label: t.schemes },
+              { href: "/weather", label: t.weather },
+              { href: "/about", label: t.about },
+              { href: "/distribution", label: t.distribution },
+            ].map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`font-sans-ui flex h-full shrink-0 items-center border-b-2 px-3 text-xs font-semibold tracking-widest uppercase transition-colors ${
+                    active
+                      ? "border-[#e5b85c] text-[#e5b85c]"
+                      : "border-transparent text-[#f5ecdb] hover:text-[#e5b85c]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {onOpenSaved && (
+              <div className="hidden md:flex items-center">
+                <button
+                  type="button"
+                  onClick={onOpenSaved}
+                  className="font-sans-ui flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-medium text-[#f5ecdb] transition-colors hover:bg-white/10 hover:text-[#e5b85c] cursor-pointer"
+                >
+                  <Bookmark className="h-3.5 w-3.5" />
+                  <span>
+                    {t.saved} ({savedIds.length})
+                  </span>
+                </button>
+              </div>
+            )}
+
+            <Link
+              href="/subscribe"
+              className="font-sans-ui inline-flex shrink-0 items-center gap-1.5 rounded-sm px-3 py-1 text-[11px] font-bold tracking-wider uppercase transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: hasPremiumAccess ? "#1b7a3d" : "#e5b85c",
+                color: hasPremiumAccess ? "#ffffff" : "#1b1209",
+              }}
+            >
+              <Crown className="h-3.5 w-3.5" />
+              <span>{hasPremiumAccess ? "Active Pass" : t.subscribe}</span>
+            </Link>
+          </div>
+        </div>
+      </nav>
+    </header>
+  );
+}

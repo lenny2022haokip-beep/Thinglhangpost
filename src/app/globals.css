@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Brown Archival Paper Theme */
+  --ink: #1b1209;
+  --ink-light: #362515;
+  --paper: #eadbc4;
+  --paper-dark: #dec9a8;
+  --cream: #f5ecdb;
+  --gold: #a67213;
+  --gold-bright: #e5b85c;
+  --gold-pale: #e8d4a2;
+  --red: #8b1e1e;
+  --border: #bfa682;
+  --border-dark: #7a5e3e;
+  --muted: #523c27;
+  --nav-bg: #21150b;
+  --ticker-bg: #7e1919;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(82, 60, 39, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 16.5px;
+  line-height: 1.72;
+  overflow-x: hidden;
+}
+
+select option {
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+.font-sans-ui {
+  font-family: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.broadsheet-dropcap::first-letter {
+  float: left;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.35rem;
+  font-weight: 900;
+  line-height: 0.85;
+  padding-top: 0.25rem;
+  padding-right: 0.55rem;
+  color: var(--red);
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 40s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
