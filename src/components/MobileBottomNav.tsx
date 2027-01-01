@@ -11,7 +11,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="font-sans-ui fixed right-0 bottom-0 left-0 z-50 grid grid-cols-5 border-t pb-[max(0.25rem,env(safe-area-inset-bottom))] md:hidden"
+      className="font-sans-ui fixed right-0 bottom-0 left-0 z-40 grid grid-cols-5 border-t pb-[max(0.25rem,env(safe-area-inset-bottom))] md:hidden"
       style={{
         backgroundColor: "var(--nav-bg)",
         borderColor: "var(--gold)",

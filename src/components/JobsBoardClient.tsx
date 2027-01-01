@@ -285,7 +285,7 @@ export function JobsBoardClient({ initialJobs, localAds }: JobsBoardClientProps)
       {/* Apply / Employer Contact Modal */}
       {selectedJob && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedJob(null);
           }}

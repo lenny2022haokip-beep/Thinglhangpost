@@ -790,7 +790,7 @@ export function NewsroomClient({
       {/* Saved Articles Drawer */}
       {savedOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/70"
+          className="fixed inset-0 z-[60] flex justify-end bg-black/70"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSavedOpen(false);
           }}

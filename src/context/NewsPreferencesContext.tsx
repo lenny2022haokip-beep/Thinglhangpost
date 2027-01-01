@@ -125,7 +125,7 @@ export function NewsPreferencesProvider({ children }: { children: React.ReactNod
         role="status"
         aria-live="polite"
         aria-atomic="true"
-        className={`font-sans-ui fixed bottom-20 left-1/2 z-50 -translate-x-1/2 border px-4 py-2 text-xs font-bold tracking-wide shadow-xl transition-opacity duration-150 md:bottom-6 ${
+        className={`font-sans-ui fixed bottom-20 left-1/2 z-[70] -translate-x-1/2 border px-4 py-2 text-xs font-bold tracking-wide shadow-xl transition-opacity duration-150 md:bottom-6 ${
           toastMessage ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         style={{

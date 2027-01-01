@@ -151,7 +151,7 @@ export function QuoteCardModal({ article, onClose }: QuoteCardModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-3 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

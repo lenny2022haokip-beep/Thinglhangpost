@@ -35,11 +35,16 @@ export function ArticleModal({ article, ads = [], onClose, onOpenQuoteCard }: Ar
     if (!article) return;
     setReadProgress(0);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [article, onClose]);
 
   if (!article) return null;
@@ -59,7 +64,7 @@ export function ArticleModal({ article, ads = [], onClose, onOpenQuoteCard }: Ar
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-6"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 sm:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -186,7 +191,7 @@ export function ArticleModal({ article, ads = [], onClose, onOpenQuoteCard }: Ar
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="min-h-0 flex-1 overscroll-contain overflow-y-auto px-5 py-6 sm:px-10"
+          className="min-h-0 flex-1 overscroll-contain overflow-y-auto px-5 pt-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-8"
         >
           <h2
             id="article-modal-title"
