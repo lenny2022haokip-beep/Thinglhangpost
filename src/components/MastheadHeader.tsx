@@ -42,16 +42,20 @@ export function MastheadHeader({
 
   return (
     <header>
+      {/* Signature Hills Tri-Band Accent (Emerald • Marigold • Crimson) */}
+      <div className="hills-triband" aria-hidden="true" />
+
       {/* Unified Broadsheet Nameplate with Left & Right Ear Boxes */}
       <div
-        className="relative border-b-4 border-double"
-        style={{ backgroundColor: "var(--cream)", borderColor: "var(--border-dark)" }}
+        className="relative border-b"
+        style={{ backgroundColor: "var(--cream)", borderColor: "var(--border)" }}
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-2 px-4 py-3 md:grid-cols-12 md:px-6 md:py-3.5">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-2 px-4 py-3.5 md:grid-cols-12 md:px-6 md:py-5">
           {/* Left Ear Box */}
-          <div className="font-sans-ui flex items-center justify-between border-b pb-2 text-[11px] md:col-span-3 md:block md:border-b-0 md:pb-0">
+          <div className="font-sans-ui flex items-center justify-between border-b pb-2 text-[11px] md:col-span-3 md:block md:border-b-0 md:pb-0" style={{ borderColor: "var(--border)" }}>
             <div>
-              <p className="font-bold tracking-wider uppercase" style={{ color: "var(--ink)" }}>
+              <p className="inline-flex items-center gap-1.5 font-bold tracking-wider uppercase" style={{ color: "var(--forest)" }}>
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "var(--forest)" }} aria-hidden="true" />
                 Vol. IV • Hills Edition
               </p>
               <p
@@ -67,11 +71,11 @@ export function MastheadHeader({
               type="button"
               onClick={toggleLang}
               aria-label={lang === "en" ? "Switch language to Thadou-Kuki" : "Switch language to English"}
-              className="flex min-h-[34px] items-center gap-1 rounded-sm border px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase md:hidden cursor-pointer"
+              className="flex min-h-[34px] items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase transition-colors md:hidden cursor-pointer"
               style={{
-                borderColor: lang === "kuki" ? "var(--red)" : "var(--border-dark)",
-                backgroundColor: lang === "kuki" ? "var(--red)" : "var(--paper)",
-                color: lang === "kuki" ? "#ffffff" : "var(--ink)",
+                borderColor: lang === "kuki" ? "var(--red)" : "var(--forest)",
+                backgroundColor: lang === "kuki" ? "var(--red)" : "var(--forest-soft)",
+                color: lang === "kuki" ? "#ffffff" : "var(--forest-deep)",
               }}
             >
               <Globe className="h-3 w-3" aria-hidden="true" />
@@ -89,12 +93,12 @@ export function MastheadHeader({
                 Thinglhang <span style={{ color: "var(--red)" }}>Post</span>
               </span>
             </Link>
-            <div className="mt-1 flex items-center justify-center gap-2">
-              <span className="hidden h-px w-6 sm:inline-block" style={{ backgroundColor: "var(--gold)" }} />
+            <div className="mt-1.5 flex items-center justify-center gap-2.5">
+              <span className="hidden h-[2px] w-7 rounded-full sm:inline-block" style={{ backgroundColor: "var(--forest)" }} aria-hidden="true" />
               <p className="text-xs font-medium italic sm:text-[13px]" style={{ color: "var(--ink-light)" }}>
                 “{t.tagline}”
               </p>
-              <span className="hidden h-px w-6 sm:inline-block" style={{ backgroundColor: "var(--gold)" }} />
+              <span className="hidden h-[2px] w-7 rounded-full sm:inline-block" style={{ backgroundColor: "var(--gold-bright)" }} aria-hidden="true" />
             </div>
           </div>
 
@@ -103,11 +107,11 @@ export function MastheadHeader({
             <button
               type="button"
               onClick={toggleLang}
-              className="font-sans-ui flex min-h-[34px] items-center gap-1.5 rounded-sm border px-3 py-1 text-[11px] font-bold tracking-wider uppercase transition-colors cursor-pointer"
+              className="font-sans-ui flex min-h-[36px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-bold tracking-wider uppercase transition-colors cursor-pointer"
               style={{
-                borderColor: lang === "kuki" ? "var(--red)" : "var(--border-dark)",
-                backgroundColor: lang === "kuki" ? "var(--red)" : "var(--paper)",
-                color: lang === "kuki" ? "#ffffff" : "var(--ink)",
+                borderColor: lang === "kuki" ? "var(--red)" : "var(--forest)",
+                backgroundColor: lang === "kuki" ? "var(--red)" : "var(--forest-soft)",
+                color: lang === "kuki" ? "#ffffff" : "var(--forest-deep)",
               }}
               aria-label={lang === "en" ? "Switch language to Thadou-Kuki" : "Switch language to English"}
             >
@@ -116,11 +120,6 @@ export function MastheadHeader({
             </button>
           </div>
         </div>
-
-        <div
-          className="absolute right-0 -bottom-[6px] left-0 h-[2px]"
-          style={{ backgroundColor: "var(--gold)" }}
-        />
       </div>
 
       {/* Breaking Wire Ticker (Aligned inside max-w-6xl, pausable per WCAG 2.2.2) */}

@@ -1,11 +1,11 @@
 import type { DistrictSlug, Language } from "@/types/news";
 
 export const DISTRICTS: { slug: DistrictSlug; labelEn: string; labelKuki: string; accent: string }[] = [
-  { slug: "all", labelEn: "All Districts", labelKuki: "District Jouse", accent: "var(--ink)" },
-  { slug: "churachandpur", labelEn: "Churachandpur", labelKuki: "Churachandpur (Lamka)", accent: "var(--red)" },
-  { slug: "kangpokpi", labelEn: "Kangpokpi", labelKuki: "Kangpokpi (Sadar Hills)", accent: "#6b1414" },
-  { slug: "jiribam", labelEn: "Jiribam", labelKuki: "Jiribam", accent: "var(--gold)" },
-  { slug: "chandel", labelEn: "Chandel", labelKuki: "Chandel", accent: "var(--ink-light)" },
+  { slug: "all", labelEn: "All Districts", labelKuki: "District Jouse", accent: "#14221a" },
+  { slug: "churachandpur", labelEn: "Churachandpur", labelKuki: "Churachandpur (Lamka)", accent: "#a92020" },
+  { slug: "kangpokpi", labelEn: "Kangpokpi", labelKuki: "Kangpokpi (Sadar Hills)", accent: "#1c5e3c" },
+  { slug: "jiribam", labelEn: "Jiribam", labelKuki: "Jiribam", accent: "#f2be42" },
+  { slug: "chandel", labelEn: "Chandel", labelKuki: "Chandel", accent: "#23476b" },
 ];
 
 export const UI_COPY: Record<

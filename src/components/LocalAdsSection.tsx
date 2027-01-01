@@ -20,11 +20,10 @@ export function LocalAdsSection({ ads, variant = "classifieds" }: LocalAdsSectio
     return (
       <section
         aria-label="Featured Local Sponsor Banner"
-        className="border-2 px-4 py-3.5 sm:px-6"
+        className="bg-forest-banner rounded-xl border-2 px-4 py-4 shadow-md sm:px-6"
         style={{
-          backgroundColor: "#21150b",
-          borderColor: "var(--gold)",
-          color: "#faf3e6",
+          borderColor: "var(--gold-bright)",
+          color: "#fffdf8",
         }}
       >
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">

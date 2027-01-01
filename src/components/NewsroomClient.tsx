@@ -132,13 +132,27 @@ export function NewsroomClient({
     [allArticles, savedIds]
   );
 
+  const getDistrictColors = (district: string) => {
+    switch (district) {
+      case "kangpokpi":
+        return { bg: "var(--forest-soft)", text: "var(--forest)", solid: "var(--forest)", solidText: "#ffffff" };
+      case "jiribam":
+        return { bg: "var(--gold-pale)", text: "#7a4e00", solid: "var(--gold-bright)", solidText: "#172019" };
+      case "chandel":
+        return { bg: "var(--indigo-soft)", text: "var(--indigo)", solid: "var(--indigo)", solidText: "#ffffff" };
+      default:
+        return { bg: "var(--red-soft)", text: "var(--red)", solid: "var(--red)", solidText: "#ffffff" };
+    }
+  };
+
   const renderArticleCard = (art: Article) => {
     const isSaved = savedIds.includes(art.id);
     const cardTitle = pickLang(lang, art.title_en, art.title_kuki);
+    const dc = getDistrictColors(art.district);
     return (
       <article
         key={art.id}
-        className="editorial-card flex h-full flex-col justify-between border p-4 sm:p-5"
+        className="editorial-card flex h-full flex-col justify-between overflow-hidden border p-4 sm:p-5"
         style={{ backgroundColor: "var(--cream)", borderColor: "var(--border)" }}
       >
         <div>
@@ -147,24 +161,29 @@ export function NewsroomClient({
               type="button"
               onClick={() => setSelectedArticle(art)}
               aria-label={`Read article: ${cardTitle}`}
-              className="mb-3 block aspect-[16/10] w-full cursor-pointer overflow-hidden border p-0 text-left"
+              className="mb-3.5 block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-lg border p-0 text-left"
               style={{ borderColor: "var(--border)" }}
             >
               <img
                 src={art.image_url}
                 alt={art.image_caption || cardTitle}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.04]"
               />
             </button>
           )}
-          <div className="font-sans-ui mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wider uppercase">
-            <span style={{ color: "var(--red)" }}>{art.district}</span>
+          <div className="font-sans-ui mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wider uppercase">
+            <span
+              className="rounded-full px-2.5 py-0.5 text-[10px]"
+              style={{ backgroundColor: dc.bg, color: dc.text }}
+            >
+              {art.district}
+            </span>
             <div className="flex items-center gap-1.5">
               {art.is_premium && (
                 <span
-                  className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px]"
-                  style={{ backgroundColor: "var(--gold-bright)", color: "#1b1209" }}
+                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]"
+                  style={{ backgroundColor: "var(--gold-bright)", color: "#172019" }}
                 >
                   <Crown className="h-3 w-3" aria-hidden="true" />
                   Subscriber
@@ -172,8 +191,8 @@ export function NewsroomClient({
               )}
               {art.cso_tag && (
                 <span
-                  className="px-2 py-0.5"
-                  style={{ backgroundColor: "var(--gold-pale)", color: "#1b1209" }}
+                  className="rounded-full px-2 py-0.5 text-[10px]"
+                  style={{ backgroundColor: "var(--paper-dark)", color: "var(--ink)" }}
                 >
                   {art.cso_tag}
                 </span>
@@ -275,17 +294,17 @@ export function NewsroomClient({
               />
 
               <div>
-                <div className="font-sans-ui mb-2 flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-widest uppercase">
+                <div className="font-sans-ui mb-2.5 flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-widest uppercase">
                   <span
-                    className="px-2 py-0.5 text-white"
-                    style={{ backgroundColor: "var(--red)" }}
+                    className="rounded-full px-3 py-0.5 text-white"
+                    style={{ backgroundColor: getDistrictColors(featuredArticle.district).solid, color: getDistrictColors(featuredArticle.district).solidText }}
                   >
                     Lead Dispatch • {featuredArticle.district}
                   </span>
                   {featuredArticle.cso_tag && (
                     <span
-                      className="px-2 py-0.5"
-                      style={{ backgroundColor: "var(--gold-pale)", color: "#1b1209" }}
+                      className="rounded-full px-2.5 py-0.5"
+                      style={{ backgroundColor: "var(--gold-pale)", color: "#172019" }}
                     >
                       {featuredArticle.cso_tag}
                     </span>
@@ -297,7 +316,7 @@ export function NewsroomClient({
 
                 {/* Proportional Headline (h1 reserved for main lead story on front page) */}
                 <h1
-                  className="font-display text-xl leading-snug font-black tracking-tight sm:text-2xl lg:text-[28px]"
+                  className="font-display text-xl leading-snug font-black tracking-tight sm:text-2xl lg:text-[29px]"
                   style={{ color: "var(--ink)" }}
                 >
                   <button
@@ -310,17 +329,17 @@ export function NewsroomClient({
                 </h1>
 
                 {/* Side-by-side Photo + Story Excerpt inside Hero */}
-                <div className="mt-3.5 grid grid-cols-1 gap-4 md:grid-cols-12">
+                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12">
                   {featuredArticle.image_url && (
                     <figure
-                      className="border p-1 md:col-span-6"
+                      className="rounded-lg border p-1.5 md:col-span-6"
                       style={{ backgroundColor: "var(--paper)", borderColor: "var(--border)" }}
                     >
                       <button
                         type="button"
                         onClick={() => setSelectedArticle(featuredArticle)}
                         aria-label={`Read lead story: ${pickLang(lang, featuredArticle.title_en, featuredArticle.title_kuki)}`}
-                        className="block aspect-[16/10] w-full cursor-pointer overflow-hidden p-0 text-left"
+                        className="block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-md p-0 text-left"
                       >
                         <img
                           src={featuredArticle.image_url}
@@ -328,7 +347,7 @@ export function NewsroomClient({
                             featuredArticle.image_caption ||
                             pickLang(lang, featuredArticle.title_en, featuredArticle.title_kuki)
                           }
-                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                         />
                       </button>
                       {featuredArticle.image_caption && (
@@ -345,7 +364,7 @@ export function NewsroomClient({
                   <div className={featuredArticle.image_url ? "md:col-span-6" : "md:col-span-12"}>
                     <p
                       className="border-l-3 pl-3 text-sm italic"
-                      style={{ borderColor: "var(--gold)", color: "var(--ink-light)" }}
+                      style={{ borderColor: "var(--forest)", color: "var(--ink-light)" }}
                     >
                       {pickLang(lang, featuredArticle.excerpt_en, featuredArticle.excerpt_kuki)}
                     </p>
@@ -364,7 +383,7 @@ export function NewsroomClient({
               </div>
 
               <div
-                className="font-sans-ui mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs"
+                className="font-sans-ui mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 text-xs"
                 style={{ borderColor: "var(--border)", color: "var(--muted)" }}
               >
                 <span className="font-semibold" style={{ color: "var(--ink-light)" }}>
@@ -375,7 +394,7 @@ export function NewsroomClient({
                   <button
                     type="button"
                     onClick={() => setQuoteArticle(featuredArticle)}
-                    className="inline-flex min-h-[36px] items-center gap-1 border px-2.5 py-1 text-[11px] font-semibold uppercase cursor-pointer"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase transition-colors hover:bg-black/5 cursor-pointer"
                     style={{ borderColor: "var(--border-dark)", color: "var(--ink)" }}
                   >
                     <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -383,7 +402,7 @@ export function NewsroomClient({
                   </button>
                   <Link
                     href={`/article/${featuredArticle.slug}`}
-                    className="inline-flex min-h-[36px] items-center gap-1 border px-2.5 py-1 text-[11px] font-semibold uppercase"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase transition-colors hover:bg-black/5"
                     style={{ borderColor: "var(--border-dark)", color: "var(--ink)" }}
                   >
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -392,8 +411,8 @@ export function NewsroomClient({
                   <button
                     type="button"
                     onClick={() => setSelectedArticle(featuredArticle)}
-                    className="min-h-[36px] px-3.5 py-1 text-[11px] font-bold uppercase text-white cursor-pointer"
-                    style={{ backgroundColor: "var(--ink)" }}
+                    className="min-h-[36px] rounded-full px-4 py-1 text-[11px] font-bold uppercase text-white transition-opacity hover:opacity-90 cursor-pointer"
+                    style={{ backgroundColor: "var(--forest)" }}
                   >
                     {t.readMore}
                   </button>
@@ -405,51 +424,56 @@ export function NewsroomClient({
             <aside className="flex flex-col justify-between p-4 sm:p-5 lg:col-span-4">
               <div>
                 <h2
-                  className="font-sans-ui mb-3 border-b pb-1.5 text-xs font-bold tracking-widest uppercase"
-                  style={{ borderColor: "var(--border-dark)", color: "var(--red)" }}
+                  className="font-sans-ui mb-3 flex items-center gap-2 border-b pb-2 text-xs font-bold tracking-widest uppercase"
+                  style={{ borderColor: "var(--border)", color: "var(--red)" }}
                 >
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "var(--red)" }} aria-hidden="true" />
                   Latest Hill Wire
                 </h2>
-                <div className="space-y-2">
-                  {allArticles.slice(0, 4).map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setSelectedArticle(item)}
-                      className="block w-full cursor-pointer border-b pb-2.5 text-left last:border-b-0"
-                      style={{ borderColor: "var(--border)" }}
-                    >
-                      <div className="font-sans-ui flex items-center justify-between text-[10px] font-bold tracking-wider uppercase">
-                        <span style={{ color: "var(--red)" }}>{item.district}</span>
-                        {item.is_premium && (
-                          <span style={{ color: "var(--ink)" }}>★ Subscriber</span>
-                        )}
-                      </div>
-                      <h3
-                        className="font-display mt-0.5 text-sm leading-snug font-bold hover:underline"
-                        style={{ color: "var(--ink)" }}
+                <div className="space-y-2.5">
+                  {allArticles.slice(0, 4).map((item) => {
+                    const dc = getDistrictColors(item.district);
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setSelectedArticle(item)}
+                        className="block w-full cursor-pointer rounded-lg border border-transparent border-b border-b-[var(--border)] px-2 py-2 text-left transition-colors hover:bg-[#f2ece0] last:border-b-transparent"
                       >
-                        {pickLang(lang, item.title_en, item.title_kuki)}
-                      </h3>
-                    </button>
-                  ))}
+                        <div className="font-sans-ui flex items-center justify-between text-[10px] font-bold tracking-wider uppercase">
+                          <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: dc.bg, color: dc.text }}>
+                            {item.district}
+                          </span>
+                          {item.is_premium && (
+                            <span style={{ color: "var(--gold)" }}>★ Subscriber</span>
+                          )}
+                        </div>
+                        <h3
+                          className="font-display mt-1 text-sm leading-snug font-bold hover:underline"
+                          style={{ color: "var(--ink)" }}
+                        >
+                          {pickLang(lang, item.title_en, item.title_kuki)}
+                        </h3>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               {allSahei[0] && (
                 <Link
                   href="/sahei"
-                  className="mt-4 block border p-3.5 transition-colors hover:opacity-95"
-                  style={{ backgroundColor: "#21150b", borderColor: "var(--gold)" }}
+                  className="bg-sahei-banner mt-4 block rounded-xl border p-4 shadow-sm transition-transform hover:-translate-y-0.5"
+                  style={{ borderColor: "var(--gold-bright)" }}
                 >
-                  <span className="font-sans-ui inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-[#e5b85c] uppercase">
-                    <BookOpen className="h-3.5 w-3.5" />
+                  <span className="font-sans-ui inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-[#f2be42] uppercase">
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     Sahei Magazine • Issue #{allSahei[0].issue_number}
                   </span>
-                  <p className="font-display mt-1 text-sm font-bold text-[#faf3e6]">
+                  <p className="font-display mt-1 text-sm font-bold text-[#fffdf8]">
                     {pickLang(lang, allSahei[0].title_en, allSahei[0].title_kuki)}
                   </p>
-                  <span className="font-sans-ui mt-1.5 inline-block text-[11px] font-semibold text-[#e5b85c] underline">
+                  <span className="font-sans-ui mt-1.5 inline-block text-[11px] font-semibold text-[#f2be42] underline">
                     Open Magazine Center →
                   </span>
                 </Link>
@@ -602,15 +626,14 @@ export function NewsroomClient({
         {/* 7. Sahei Magazine Center Showcase */}
         {allSahei[0] && (
           <section
-            className="relative overflow-hidden border-2 p-1.5 shadow-lg"
+            className="bg-sahei-banner relative overflow-hidden rounded-2xl border-2 p-2 shadow-xl"
             style={{
-              backgroundColor: "#21150b",
-              borderColor: "var(--gold)",
+              borderColor: "var(--gold-bright)",
             }}
           >
             <div
-              className="grid grid-cols-1 border p-6 sm:p-8 lg:grid-cols-12 lg:gap-8 lg:p-10"
-              style={{ borderColor: "rgba(229, 184, 92, 0.45)" }}
+              className="grid grid-cols-1 rounded-xl border p-6 sm:p-8 lg:grid-cols-12 lg:gap-8 lg:p-10"
+              style={{ borderColor: "rgba(242, 190, 66, 0.35)" }}
             >
               {/* Framed Print Magazine Cover */}
               <div className="flex flex-col items-center justify-center lg:col-span-4">

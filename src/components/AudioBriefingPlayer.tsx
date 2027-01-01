@@ -92,12 +92,7 @@ export function AudioBriefingPlayer({ briefing }: AudioBriefingPlayerProps) {
   return (
     <section
       aria-label="Daily audio briefing"
-      className="border px-4 py-3 md:px-6"
-      style={{
-        backgroundColor: "var(--cream)",
-        borderColor: "var(--gold)",
-        borderLeftWidth: "4px",
-      }}
+      className="bg-forest-banner rounded-xl border border-[#2d6245] px-4 py-4 text-[#f7f3ea] shadow-md md:px-6"
     >
       {audioUrl && (
         <audio
@@ -115,12 +110,12 @@ export function AudioBriefingPlayer({ briefing }: AudioBriefingPlayerProps) {
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3.5">
           <button
             type="button"
             onClick={togglePlay}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-105 cursor-pointer"
-            style={{ backgroundColor: "var(--red)", color: "#ffffff" }}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-105 cursor-pointer"
+            style={{ backgroundColor: "var(--gold-bright)", color: "#14221a" }}
             aria-label={isPlaying ? "Pause audio briefing" : "Play audio briefing"}
           >
             {isPlaying ? <Pause className="h-5 w-5" aria-hidden="true" /> : <Play className="h-5 w-5 ml-0.5" aria-hidden="true" />}
@@ -128,50 +123,45 @@ export function AudioBriefingPlayer({ briefing }: AudioBriefingPlayerProps) {
 
           <div className="min-w-0">
             <div className="font-sans-ui flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-widest uppercase">
-              <span className="inline-flex items-center gap-1" style={{ color: "var(--red)" }}>
+              <span className="inline-flex items-center gap-1 text-[#f2be42]">
                 <Headphones className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {t.audioBriefing}
               </span>
-              <span className="tabular-nums" style={{ color: "var(--muted)" }}>• {mins}:{secs}</span>
-              <span
-                className="px-1.5 py-0.5 text-[10px]"
-                style={{ backgroundColor: "var(--gold-pale)", color: "var(--ink)" }}
-              >
+              <span className="tabular-nums text-[#cde0d4]">• {mins}:{secs}</span>
+              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] text-[#fffdf8]">
                 {lang === "kuki" ? "Thadou-Kuki" : "English"}
               </span>
             </div>
-            <h3 className="font-display mt-0.5 text-base font-bold" style={{ color: "var(--ink)" }}>
+            <h3 className="font-display mt-0.5 text-base font-bold text-[#fffdf8] sm:text-lg">
               {title}
             </h3>
-            <p className="font-sans-ui mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
+            <p className="font-sans-ui mt-0.5 text-xs text-[#cde0d4]">
               {summary}
             </p>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:w-44">
+        <div className="flex shrink-0 items-center gap-2 sm:w-48">
           <div
-            className="h-1.5 flex-1 overflow-hidden rounded-full"
-            style={{ backgroundColor: "var(--paper-dark)" }}
+            className="h-2 flex-1 overflow-hidden rounded-full bg-white/15"
             aria-hidden="true"
           >
             <div
-              className="h-full transition-[width] duration-300 ease-out"
-              style={{ width: `${progress}%`, backgroundColor: "var(--gold)" }}
+              className="h-full rounded-full transition-[width] duration-300 ease-out"
+              style={{ width: `${progress}%`, backgroundColor: "var(--gold-bright)" }}
             />
           </div>
           {isPlaying ? (
             <button
               type="button"
               onClick={stopPlayback}
-              className="flex h-8 w-8 items-center justify-center cursor-pointer"
-              style={{ color: "var(--red)" }}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-[#f2be42] cursor-pointer"
               aria-label="Stop audio briefing"
             >
               <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
             </button>
           ) : (
-            <Volume2 className="h-4 w-4 shrink-0" style={{ color: "var(--muted)" }} aria-hidden="true" />
+            <Volume2 className="h-4 w-4 shrink-0 text-[#cde0d4]" aria-hidden="true" />
           )}
         </div>
       </div>
