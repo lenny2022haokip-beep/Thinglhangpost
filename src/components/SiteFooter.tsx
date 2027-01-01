@@ -50,26 +50,26 @@ export function SiteFooter() {
   return (
     <>
       <footer
-        className="font-sans-ui mt-12 border-t-4 text-[#f5ecdb]"
-        style={{ backgroundColor: "var(--nav-bg)", borderColor: "var(--gold)" }}
+        className="bg-footer-hills font-sans-ui mt-6 border-t-4 text-[#f5ecdb]"
+        style={{ borderColor: "var(--gold-bright)" }}
       >
-        <div className="mx-auto max-w-6xl px-4 py-10 pb-24 md:px-6 md:pb-12">
-          <div className="grid grid-cols-1 gap-8 border-b border-[#e5b85c]/25 pb-8 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mx-auto max-w-6xl px-4 py-7 pb-10 md:px-6 md:py-8 md:pb-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-6 border-b border-[#f2be42]/25 pb-6 lg:grid-cols-12">
             {/* Brand & Mission */}
-            <div className="lg:col-span-4">
+            <div className="col-span-2 lg:col-span-4">
               <Link href="/" className="inline-block">
-                <h2 className="font-display text-2xl font-black text-[#faf3e6]">
-                  Thinglhang <span style={{ color: "#e5b85c" }}>Post</span>
+                <h2 className="font-display text-2xl font-black text-[#fffdf8]">
+                  Thinglhang <span style={{ color: "var(--gold-bright)" }}>Post</span>
                 </h2>
               </Link>
-              <p className="mt-2 text-xs leading-relaxed text-[#dec9a8]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#e6dfd1]">
                 From the Hills, For the Hills. Independent, verified regional journalism and Sahei
                 Local Magazine serving Churachandpur, Kangpokpi, Jiribam, and Chandel.
               </p>
 
               {/* Morning Brief Newsletter */}
-              <div className="mt-5">
-                <p className="text-[11px] font-bold tracking-widest text-[#e5b85c] uppercase">
+              <div className="mt-4">
+                <p className="text-[11px] font-bold tracking-widest text-[#f2be42] uppercase">
                   Morning Hills Digest (Free)
                 </p>
                 {subscribed ? (
@@ -79,12 +79,12 @@ export function SiteFooter() {
                   </p>
                 ) : (
                   <form onSubmit={handleNewsletter} className="mt-2">
-                    <div className="flex">
+                    <div className="flex overflow-hidden rounded-md border border-[#f2be42]/45">
                       <label htmlFor="footer-newsletter-email" className="sr-only">
                         Email address for morning hills digest
                       </label>
-                      <div className="flex min-w-0 flex-1 items-center border border-[#e5b85c]/40 bg-[#170e07] px-2.5">
-                        <Mail className="h-3.5 w-3.5 shrink-0 text-[#e5b85c]" aria-hidden="true" />
+                      <div className="flex min-w-0 flex-1 items-center bg-[#0f1a14]/85 px-2.5">
+                        <Mail className="h-3.5 w-3.5 shrink-0 text-[#f2be42]" aria-hidden="true" />
                         <input
                           id="footer-newsletter-email"
                           name="email"
@@ -99,14 +99,14 @@ export function SiteFooter() {
                           placeholder="name@example.com"
                           aria-invalid={errorMsg ? "true" : undefined}
                           aria-describedby={errorMsg ? "footer-newsletter-error" : undefined}
-                          className="w-full min-w-0 bg-transparent px-2 py-2 text-base text-[#faf3e6] placeholder:text-[#bfa682] outline-none sm:text-xs"
+                          className="w-full min-w-0 bg-transparent px-2 py-2 text-base text-[#fffdf8] placeholder:text-[#b8c4bc] outline-none sm:text-xs"
                         />
                       </div>
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="shrink-0 px-3.5 py-2 text-xs font-bold tracking-wider uppercase cursor-pointer disabled:opacity-60"
-                        style={{ backgroundColor: "#e5b85c", color: "#1b1209" }}
+                        className="shrink-0 px-4 py-2 text-xs font-bold tracking-wider uppercase cursor-pointer disabled:opacity-60"
+                        style={{ backgroundColor: "var(--gold-bright)", color: "#14221a" }}
                       >
                         {submitting ? "Saving…" : "Join"}
                       </button>
@@ -126,86 +126,86 @@ export function SiteFooter() {
             </div>
 
             {/* Publication Sections */}
-            <div className="lg:col-span-3">
-              <h3 className="text-[11px] font-bold tracking-widest text-[#e5b85c] uppercase">
+            <div className="col-span-2 sm:col-span-1 lg:col-span-3">
+              <h3 className="text-[11px] font-bold tracking-widest text-[#f2be42] uppercase">
                 Publication
               </h3>
-              <ul className="mt-3 space-y-2 text-xs text-[#dec9a8]">
+              <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#e6dfd1] sm:block sm:space-y-1.5">
                 <li>
-                  <Link href="/" className="hover:text-[#e5b85c] hover:underline">
-                    Front Page Dispatches
+                  <Link href="/" className="hover:text-[#f2be42] hover:underline">
+                    Front Page
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/sahei"
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#faf3e6] hover:text-[#e5b85c] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#fffdf8] hover:text-[#f2be42] hover:underline"
                   >
-                    <BookOpen className="h-3.5 w-3.5 text-[#e5b85c]" />
-                    Sahei Local Magazine
+                    <BookOpen className="h-3.5 w-3.5 text-[#f2be42]" aria-hidden="true" />
+                    Sahei Magazine
                   </Link>
                 </li>
                 <li>
-                  <Link href="/sports" className="hover:text-[#e5b85c] hover:underline">
-                    Hills Sports Desk
+                  <Link href="/sports" className="hover:text-[#f2be42] hover:underline">
+                    Sports Desk
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs" className="hover:text-[#e5b85c] hover:underline">
-                    Local Jobs &amp; Opportunities
+                  <Link href="/jobs" className="hover:text-[#f2be42] hover:underline">
+                    Local Jobs
                   </Link>
                 </li>
                 <li>
-                  <Link href="/schemes" className="hover:text-[#e5b85c] hover:underline">
-                    Govt Schemes &amp; Manipur Post Openings
+                  <Link href="/schemes" className="hover:text-[#f2be42] hover:underline">
+                    Govt Schemes
                   </Link>
                 </li>
                 <li>
-                  <Link href="/weather" className="hover:text-[#e5b85c] hover:underline">
-                    Hills Weather Channel
+                  <Link href="/weather" className="hover:text-[#f2be42] hover:underline">
+                    Weather Channel
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#local-ads" className="hover:text-[#e5b85c] hover:underline">
-                    Local Business &amp; Ads
+                  <Link href="/#local-ads" className="hover:text-[#f2be42] hover:underline">
+                    Local Ads
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#photo-dispatches" className="hover:text-[#e5b85c] hover:underline">
-                    From the Ground: Photos
+                  <Link href="/#photo-dispatches" className="hover:text-[#f2be42] hover:underline">
+                    Photo Dispatches
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="hover:text-[#e5b85c] hover:underline">
-                    About &amp; Editorial Charter
+                  <Link href="/about" className="hover:text-[#f2be42] hover:underline">
+                    Editorial Charter
                   </Link>
                 </li>
               </ul>
             </div>
 
             {/* District Bureaus */}
-            <div className="lg:col-span-2">
-              <h3 className="text-[11px] font-bold tracking-widest text-[#e5b85c] uppercase">
+            <div className="col-span-1 lg:col-span-2">
+              <h3 className="text-[11px] font-bold tracking-widest text-[#f2be42] uppercase">
                 Hill Districts
               </h3>
-              <ul className="mt-3 space-y-2 text-xs text-[#dec9a8]">
+              <ul className="mt-2 space-y-1.5 text-xs text-[#e6dfd1]">
                 <li>
-                  <Link href="/?district=churachandpur" className="hover:text-[#e5b85c] hover:underline">
+                  <Link href="/?district=churachandpur" className="hover:text-[#f2be42] hover:underline">
                     Churachandpur
                   </Link>
                 </li>
                 <li>
-                  <Link href="/?district=kangpokpi" className="hover:text-[#e5b85c] hover:underline">
+                  <Link href="/?district=kangpokpi" className="hover:text-[#f2be42] hover:underline">
                     Kangpokpi
                   </Link>
                 </li>
                 <li>
-                  <Link href="/?district=jiribam" className="hover:text-[#e5b85c] hover:underline">
+                  <Link href="/?district=jiribam" className="hover:text-[#f2be42] hover:underline">
                     Jiribam
                   </Link>
                 </li>
                 <li>
-                  <Link href="/?district=chandel" className="hover:text-[#e5b85c] hover:underline">
+                  <Link href="/?district=chandel" className="hover:text-[#f2be42] hover:underline">
                     Chandel
                   </Link>
                 </li>
@@ -213,33 +213,33 @@ export function SiteFooter() {
             </div>
 
             {/* Reader Services */}
-            <div className="lg:col-span-3">
-              <h3 className="text-[11px] font-bold tracking-widest text-[#e5b85c] uppercase">
+            <div className="col-span-1 lg:col-span-3">
+              <h3 className="text-[11px] font-bold tracking-widest text-[#f2be42] uppercase">
                 Reader Services
               </h3>
-              <ul className="mt-3 space-y-2 text-xs text-[#dec9a8]">
+              <ul className="mt-2 space-y-1.5 text-xs text-[#e6dfd1]">
                 <li>
-                  <Link href="/subscribe" className="font-semibold text-[#e5b85c] hover:underline">
-                    Subscribe (₹60/mo • Quarterly Exempt)
+                  <Link href="/subscribe" className="font-semibold text-[#f2be42] hover:underline">
+                    Subscribe (₹60/mo)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/distribution" className="hover:text-[#e5b85c] hover:underline">
-                    Print &amp; Local Ad Placement
+                  <Link href="/distribution" className="hover:text-[#f2be42] hover:underline">
+                    Print &amp; Ad Placement
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="hover:text-[#e5b85c] hover:underline">
-                    Verification &amp; Corrections Policy
+                  <Link href="/about" className="hover:text-[#f2be42] hover:underline">
+                    Verification Policy
                   </Link>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#bfa682]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#cfd8d2]">
             <p>© {new Date().getFullYear()} Thinglhang Post &amp; Sahei Journal. All rights reserved.</p>
-            <p>Verified Regional Journalism • English &amp; Thadou-Kuki Bilingual Edition</p>
+            <p>Verified Regional Journalism • English &amp; Thadou-Kuki Edition</p>
           </div>
         </div>
       </footer>

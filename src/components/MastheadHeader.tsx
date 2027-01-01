@@ -45,12 +45,12 @@ export function MastheadHeader({
       {/* Signature Hills Tri-Band Accent (Emerald • Marigold • Crimson) */}
       <div className="hills-triband" aria-hidden="true" />
 
-      {/* Unified Broadsheet Nameplate with Left & Right Ear Boxes */}
+      {/* Unified Broadsheet Nameplate with Traditional Hills Backdrop */}
       <div
-        className="relative border-b"
-        style={{ backgroundColor: "var(--cream)", borderColor: "var(--border)" }}
+        className="bg-masthead-hills relative border-b"
+        style={{ borderColor: "var(--border)" }}
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-2 px-4 py-3.5 md:grid-cols-12 md:px-6 md:py-5">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-1.5 px-4 py-2.5 md:grid-cols-12 md:px-6 md:py-4">
           {/* Left Ear Box */}
           <div className="font-sans-ui flex items-center justify-between border-b pb-2 text-[11px] md:col-span-3 md:block md:border-b-0 md:pb-0" style={{ borderColor: "var(--border)" }}>
             <div>

@@ -275,7 +275,7 @@ export function NewsroomClient({
         counts={districtCounts}
       />
 
-      <main id="main-content" className="mx-auto max-w-6xl space-y-6 px-3 py-4 sm:space-y-8 sm:px-4 md:px-6 md:py-5">
+      <main id="main-content" className="mx-auto max-w-6xl space-y-4 px-3 py-3 sm:space-y-5 sm:px-4 md:px-6 md:py-4">
         {/* 1. HERO SECTION — Immediately Visible Above the Fold */}
         {featuredArticle ? (
           <section

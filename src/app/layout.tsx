@@ -48,7 +48,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen antialiased pb-20 md:pb-0">
+      <body className="min-h-screen antialiased">
         <a
           href="#main-content"
           className="font-sans-ui sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:border-2 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:uppercase focus:shadow-lg"

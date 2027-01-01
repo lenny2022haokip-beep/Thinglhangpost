@@ -36,15 +36,23 @@ html {
 body {
   background-color: var(--paper);
   background-image:
-    radial-gradient(circle at 8% 0%, rgba(28, 94, 60, 0.06), transparent 34%),
-    radial-gradient(circle at 92% 4%, rgba(242, 190, 66, 0.10), transparent 32%),
-    radial-gradient(rgba(23, 32, 25, 0.035) 1px, transparent 0);
-  background-size: 100% 100%, 100% 100%, 24px 24px;
+    linear-gradient(180deg, rgba(247, 243, 234, 0.72) 0%, rgba(247, 243, 234, 0.56) 45%, rgba(247, 243, 234, 0.74) 100%),
+    url("/images/hill-backdrop-light.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.62;
   overflow-x: hidden;
+}
+
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 ::selection {
@@ -103,12 +111,42 @@ p {
   background: linear-gradient(90deg, var(--forest) 0%, var(--forest) 34%, var(--gold-bright) 34%, var(--gold-bright) 67%, var(--red) 67%, var(--red) 100%);
 }
 
+.bg-masthead-hills {
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.72) 0%, rgba(255, 253, 248, 0.84) 100%),
+    url("/images/hill-backdrop-light.jpg");
+  background-size: cover;
+  background-position: center 65%;
+  background-repeat: no-repeat;
+}
+
+.bg-footer-hills {
+  background-color: var(--nav-bg);
+  background-image:
+    linear-gradient(180deg, rgba(16, 28, 21, 0.86) 0%, rgba(16, 28, 21, 0.74) 55%, rgba(12, 20, 15, 0.88) 100%),
+    url("/images/hill-backdrop-dark.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
 .bg-forest-banner {
-  background: linear-gradient(135deg, #13281d 0%, #1c4430 55%, #16302a 100%);
+  background-color: #13281d;
+  background-image:
+    linear-gradient(135deg, rgba(16, 36, 26, 0.86) 0%, rgba(24, 62, 42, 0.78) 55%, rgba(18, 40, 32, 0.86) 100%),
+    url("/images/hill-backdrop-dark.jpg");
+  background-size: cover;
+  background-position: center;
 }
 
 .bg-sahei-banner {
-  background: linear-gradient(135deg, #1a1f1b 0%, #243326 48%, #3c2214 100%);
+  background-color: #1a1f1b;
+  background-image:
+    linear-gradient(135deg, rgba(18, 28, 22, 0.84) 0%, rgba(28, 44, 34, 0.76) 48%, rgba(56, 30, 18, 0.82) 100%),
+    url("/images/hill-backdrop-dark.jpg");
+  background-size: cover;
+  background-position: center bottom;
 }
 
 .editorial-card {
