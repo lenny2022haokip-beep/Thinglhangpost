@@ -12,7 +12,7 @@ interface LocalAdsSectionProps {
 
 export function LocalAdsSection({ ads, variant = "classifieds" }: LocalAdsSectionProps) {
   if (variant === "compact") {
-    const ad = ads.find((a) => a.is_active !== false) || ads[0];
+    const ad = ads[0];
     if (!ad) return null;
     return (
       <aside
