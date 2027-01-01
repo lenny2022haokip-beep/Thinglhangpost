@@ -7,10 +7,67 @@ import type { AdSlot, LocalAd } from "@/types/news";
 
 interface LocalAdsSectionProps {
   ads: LocalAd[];
-  variant?: AdSlot;
+  variant?: AdSlot | "compact";
 }
 
 export function LocalAdsSection({ ads, variant = "classifieds" }: LocalAdsSectionProps) {
+  if (variant === "compact") {
+    const ad = ads.find((a) => a.is_active !== false) || ads[0];
+    if (!ad) return null;
+    return (
+      <aside
+        aria-label="Sponsored notice"
+        className="font-sans-ui mt-6 rounded-xl border p-4 shadow-sm"
+        style={{
+          backgroundColor: "var(--paper)",
+          borderColor: "var(--border)",
+          borderLeftWidth: "4px",
+          borderLeftColor: "var(--forest)",
+        }}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold tracking-widest uppercase">
+              <span
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5"
+                style={{ backgroundColor: "var(--forest-soft)", color: "var(--forest)" }}
+              >
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                {ad.badge || "Local Sponsor"}
+              </span>
+              <span style={{ color: "var(--muted)" }}>
+                {ad.business_name} • {ad.district}
+              </span>
+            </div>
+            <p className="font-display mt-1 text-base font-bold leading-snug" style={{ color: "var(--ink)" }}>
+              {ad.headline}
+            </p>
+            <p className="mt-0.5 text-xs" style={{ color: "var(--ink-light)" }}>
+              {ad.description}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <span
+              className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-bold"
+              style={{ borderColor: "var(--border-dark)", color: "var(--ink)", backgroundColor: "var(--cream)" }}
+            >
+              <Phone className="h-3 w-3" style={{ color: "var(--forest)" }} aria-hidden="true" />
+              {ad.contact_text}
+            </span>
+            <Link
+              href="/distribution#advertise"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase text-white"
+              style={{ backgroundColor: "var(--forest)" }}
+            >
+              Advertise
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </aside>
+    );
+  }
+
   const slotAds = ads.filter((a) => (a.slot || "classifieds") === variant);
   if (slotAds.length === 0) return null;
 

@@ -866,6 +866,7 @@ export function NewsroomClient({
 
       <ArticleModal
         article={selectedArticle}
+        ads={allAds}
         onClose={() => setSelectedArticle(null)}
         onOpenQuoteCard={(art) => {
           setSelectedArticle(null);

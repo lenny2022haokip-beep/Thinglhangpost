@@ -16,12 +16,22 @@ import { QuoteCardModal } from "./QuoteCardModal";
 import { LocalAdsSection } from "./LocalAdsSection";
 
 interface ArticleDetailClientProps {
-  article: Article;
+  slug?: string;
+  article: Article | null;
   relatedArticles: Article[];
   localAds: LocalAd[];
 }
 
+function splitParagraphs(text: string): string[] {
+  const normalized = (text || "").replace(/\r\n/g, "\n").trim();
+  if (!normalized) return [];
+  const doubleBreaks = normalized.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  if (doubleBreaks.length > 1) return doubleBreaks;
+  return normalized.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+}
+
 export function ArticleDetailClient({
+  slug,
   article: initialArticle,
   relatedArticles,
   localAds: initialLocalAds,
@@ -35,16 +45,50 @@ export function ArticleDetailClient({
     setLocalCms(readLocalCms());
   }, []);
 
+  const targetSlug = slug || initialArticle?.slug || "";
   const article =
     localCms.articles.find(
-      (a) => a.id === initialArticle.id || a.slug === initialArticle.slug
+      (a) => (initialArticle && a.id === initialArticle.id) || (targetSlug && a.slug === targetSlug)
     ) || initialArticle;
   const localAds = mergeCmsList("localAds", initialLocalAds, localCms);
 
+  if (!article) {
+    return (
+      <div className="flex min-h-screen flex-col overflow-x-hidden">
+        <MastheadHeader breakingArticles={[]} />
+        <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 text-center md:px-6">
+          <div
+            className="rounded-xl border p-8 shadow-sm"
+            style={{ backgroundColor: "var(--cream)", borderColor: "var(--border)" }}
+          >
+            <h1 className="font-display text-2xl font-black sm:text-3xl" style={{ color: "var(--ink)" }}>
+              Dispatch not found
+            </h1>
+            <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+              This article may have been moved or removed. Browse the latest verified reports on the front page.
+            </p>
+            <Link
+              href="/"
+              className="font-sans-ui mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase text-white"
+              style={{ backgroundColor: "var(--forest)" }}
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back to Front Page
+            </Link>
+          </div>
+          <LocalAdsSection ads={localAds} variant="compact" />
+        </main>
+        <SiteFooter />
+        <MobileBottomNav />
+      </div>
+    );
+  }
+
   const isSaved = savedIds.includes(article.id);
-  const title = pickLang(lang, article.title_en, article.title_kuki);
-  const excerpt = pickLang(lang, article.excerpt_en, article.excerpt_kuki);
-  const body = pickLang(lang, article.body_en, article.body_kuki);
+  const title = pickLang(lang, article.title_en, article.title_kuki) || article.title_en || "Untitled Dispatch";
+  const excerpt = pickLang(lang, article.excerpt_en, article.excerpt_kuki) || article.excerpt_en || "";
+  const body = pickLang(lang, article.body_en, article.body_kuki) || article.body_en || excerpt;
+  const paragraphs = splitParagraphs(body);
 
   const handleCopyLink = async () => {
     try {
@@ -59,7 +103,7 @@ export function ArticleDetailClient({
     <div className="min-h-screen overflow-x-hidden">
       <MastheadHeader breakingArticles={[]} />
 
-      <main id="main-content" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
+      <main id="main-content" className="mx-auto max-w-4xl px-4 py-5 md:px-6 md:py-7">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
@@ -212,26 +256,28 @@ export function ArticleDetailClient({
             </figure>
           )}
 
-          <div className="mt-7 space-y-5 leading-relaxed" style={{ color: "var(--ink)" }}>
+          <div className="mt-7 max-w-[68ch] space-y-5 text-base leading-relaxed" style={{ color: "var(--ink)" }}>
             {article.is_premium && !hasPremiumAccess ? (
               <>
-                <p className="broadsheet-dropcap">{body.split("\n\n")[0]}</p>
+                {paragraphs[0] && <p className="broadsheet-dropcap">{paragraphs[0]}</p>}
                 <PaywallCard contextTitle="Unlock the full dispatch with a ₹60/mo Pass or 1-Month Exemption" />
               </>
-            ) : (
-              body.split("\n\n").map((para, idx) => (
+            ) : paragraphs.length > 0 ? (
+              paragraphs.map((para, idx) => (
                 <p key={idx} className={idx === 0 ? "broadsheet-dropcap" : ""}>
                   {para}
                 </p>
               ))
+            ) : (
+              <p>{excerpt || title}</p>
             )}
           </div>
 
           {article.quote_highlight && (
             <blockquote
-              className="my-7 border-l-4 p-5 font-display text-xl italic"
+              className="my-7 rounded-r-lg border-l-4 p-5 font-display text-xl italic"
               style={{
-                backgroundColor: "var(--paper-dark)",
+                backgroundColor: "var(--paper)",
                 borderColor: "var(--red)",
                 color: "var(--ink)",
               }}
@@ -239,12 +285,10 @@ export function ArticleDetailClient({
               “{article.quote_highlight}”
             </blockquote>
           )}
-        </article>
 
-        {/* Local Ads Strip on Article Pages */}
-        <div className="mt-8">
-          <LocalAdsSection ads={localAds} variant="leaderboard" />
-        </div>
+          {/* Compact Sponsor Ad Section at Bottom of Article */}
+          <LocalAdsSection ads={localAds} variant="compact" />
+        </article>
 
         {/* Related Dispatches */}
         {relatedArticles.length > 0 && (

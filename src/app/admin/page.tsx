@@ -54,6 +54,7 @@ import type {
 } from "@/types/news";
 import { MastheadHeader } from "@/components/MastheadHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { WhatsAppIntakeTab } from "@/components/WhatsAppIntakeTab";
 import { AdminImageField } from "@/components/AdminImageField";
 import { AdminExistingList } from "@/components/AdminExistingList";
@@ -2964,6 +2965,7 @@ export default function AdminDashboardPage() {
       </main>
 
       <SiteFooter />
+      <MobileBottomNav />
     </div>
   );
 }

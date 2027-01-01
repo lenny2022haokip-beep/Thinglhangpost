@@ -53,7 +53,7 @@ export function SiteFooter() {
         className="bg-footer-hills font-sans-ui mt-6 border-t-4 text-[#f5ecdb]"
         style={{ borderColor: "var(--gold-bright)" }}
       >
-        <div className="mx-auto max-w-6xl px-4 py-7 pb-10 md:px-6 md:py-8 md:pb-8">
+        <div className="mx-auto max-w-6xl px-4 py-7 pb-20 md:px-6 md:py-8 md:pb-8">
           <div className="grid grid-cols-2 gap-x-6 gap-y-6 border-b border-[#f2be42]/25 pb-6 lg:grid-cols-12">
             {/* Brand & Mission */}
             <div className="col-span-2 lg:col-span-4">

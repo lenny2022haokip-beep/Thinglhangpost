@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import React from "react";
-import { notFound } from "next/navigation";
 import { getSupabaseClient } from "@/lib/supabase";
 import { SEED_ARTICLES, SEED_LOCAL_ADS } from "@/data/seed";
 import type { Article, LocalAd } from "@/types/news";
@@ -28,7 +27,9 @@ async function loadArticlesAndAds(): Promise<{ articles: Article[]; localAds: Lo
           .order("created_at", { ascending: false }),
       ]);
       if (artRes.data && artRes.data.length > 0) {
-        articles = artRes.data as Article[];
+        const dbArticles = artRes.data as Article[];
+        const dbSlugs = new Set(dbArticles.map((a) => a.slug));
+        articles = [...dbArticles, ...SEED_ARTICLES.filter((s) => !dbSlugs.has(s.slug))];
       }
       if (adsRes.data && adsRes.data.length > 0) {
         localAds = adsRes.data as LocalAd[];
@@ -49,7 +50,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const { articles } = await loadArticlesAndAds();
   const article = articles.find((a) => a.slug === slug);
-  if (!article) return { title: "Article Not Found" };
+  if (!article) return { title: "Read Dispatch" };
 
   return {
     title: article.title_en,
@@ -78,15 +79,12 @@ export default async function ArticlePage({
   const { slug } = await params;
   const { articles, localAds } = await loadArticlesAndAds();
 
-  const article = articles.find((a) => a.slug === slug);
-  if (!article) {
-    notFound();
-  }
-
-  const related = articles.filter((a) => a.id !== article.id).slice(0, 3);
+  const article = articles.find((a) => a.slug === slug) || null;
+  const related = articles.filter((a) => a.slug !== slug).slice(0, 3);
 
   return (
     <ArticleDetailClient
+      slug={slug}
       article={article}
       relatedArticles={related}
       localAds={localAds}
