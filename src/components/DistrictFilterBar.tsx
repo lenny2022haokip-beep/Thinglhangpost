@@ -21,6 +21,8 @@ export function DistrictFilterBar({
 
   return (
     <div
+      role="region"
+      aria-label="Filter dispatches by district"
       className="sticky top-11 z-30 border-b py-1.5"
       style={{ backgroundColor: "var(--paper-dark)", borderColor: "var(--border-dark)" }}
     >
@@ -30,7 +32,7 @@ export function DistrictFilterBar({
             className="font-sans-ui hidden shrink-0 items-center gap-1 pr-1.5 text-[11px] font-bold tracking-widest uppercase sm:inline-flex"
             style={{ color: "var(--muted)" }}
           >
-            <MapPin className="h-3.5 w-3.5" style={{ color: "var(--red)" }} />
+            <MapPin className="h-3.5 w-3.5" style={{ color: "var(--red)" }} aria-hidden="true" />
             Districts
           </span>
 
@@ -41,15 +43,16 @@ export function DistrictFilterBar({
               <button
                 key={d.slug}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => onSelectDistrict(d.slug)}
-                className="font-sans-ui flex min-h-[30px] shrink-0 snap-start items-center gap-1.5 rounded-sm px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase transition-all cursor-pointer"
+                className="font-sans-ui flex min-h-[30px] shrink-0 snap-start items-center gap-1.5 rounded-sm px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase transition-colors cursor-pointer"
                 style={{
                   backgroundColor: isActive ? d.accent : "transparent",
                   color: isActive ? (d.slug === "jiribam" ? "#1b1209" : "#faf3e6") : "var(--ink)",
                 }}
               >
                 <span>{lang === "en" ? d.labelEn : d.labelKuki}</span>
-                <span className="text-[10px] opacity-75">({count})</span>
+                <span className="text-[10px] tabular-nums opacity-75">({count})</span>
               </button>
             );
           })}

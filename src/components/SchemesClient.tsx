@@ -176,7 +176,7 @@ export function SchemesClient({
                 href={portal.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between border p-4 transition-all hover:shadow-md"
+                className="group flex flex-col justify-between border p-4 transition-shadow hover:shadow-md"
                 style={{ backgroundColor: "var(--cream)", borderColor: "var(--border-dark)" }}
               >
                 <div>

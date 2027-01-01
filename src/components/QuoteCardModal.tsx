@@ -123,6 +123,15 @@ export function QuoteCardModal({ article, onClose }: QuoteCardModalProps) {
     );
   }, [article, lang]);
 
+  useEffect(() => {
+    if (!article) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [article, onClose]);
+
   if (!article) return null;
 
   const handleDownload = () => {
@@ -141,9 +150,17 @@ export function QuoteCardModal({ article, onClose }: QuoteCardModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
-        className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto border-t-4 p-4 sm:p-5"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quote-card-modal-title"
+        className="overscroll-contain relative max-h-[92dvh] w-full max-w-lg overflow-y-auto border-t-4 p-4 sm:p-5"
         style={{ backgroundColor: "var(--cream)", borderColor: "var(--gold)" }}
       >
         <button
@@ -153,10 +170,10 @@ export function QuoteCardModal({ article, onClose }: QuoteCardModalProps) {
           style={{ color: "var(--muted)" }}
           aria-label="Close quote card"
         >
-          <X className="h-5 w-5" />
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <h3 className="font-display text-xl font-bold" style={{ color: "var(--ink)" }}>
+        <h3 id="quote-card-modal-title" className="font-display pr-8 text-xl font-bold" style={{ color: "var(--ink)" }}>
           WhatsApp &amp; Social Quote Card
         </h3>
         <p className="font-sans-ui mb-4 text-xs" style={{ color: "var(--muted)" }}>

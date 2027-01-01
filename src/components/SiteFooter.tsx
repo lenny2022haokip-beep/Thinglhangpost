@@ -9,6 +9,7 @@ export function SiteFooter() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -22,17 +23,28 @@ export function SiteFooter() {
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail) return;
     setSubmitting(true);
+    setErrorMsg(null);
 
-    const supabase = getSupabaseClient();
-    if (supabase) {
-      await supabase
-        .from("newsletter_subscribers")
-        .upsert({ email: cleanEmail }, { onConflict: "email" });
+    try {
+      const supabase = getSupabaseClient();
+      if (supabase) {
+        const { error } = await supabase
+          .from("newsletter_subscribers")
+          .upsert({ email: cleanEmail }, { onConflict: "email" });
+        if (error) {
+          setErrorMsg("Unable to save your email. Check your connection and try again.");
+          setSubmitting(false);
+          return;
+        }
+      }
+
+      setSubscribed(true);
+      setEmail("");
+    } catch {
+      setErrorMsg("Unable to subscribe right now. Check your connection and try again.");
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitting(false);
-    setSubscribed(true);
-    setEmail("");
   };
 
   return (
@@ -61,31 +73,53 @@ export function SiteFooter() {
                   Morning Hills Digest (Free)
                 </p>
                 {subscribed ? (
-                  <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#86efac]">
-                    <CheckCircle2 className="h-4 w-4" />
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#86efac]" role="status">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Subscribed to the morning hill briefing.
                   </p>
                 ) : (
-                  <form onSubmit={handleNewsletter} className="mt-2 flex">
-                    <div className="flex flex-1 items-center border border-[#e5b85c]/40 bg-[#170e07] px-2.5">
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-[#e5b85c]" />
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="Email for morning brief"
-                        className="w-full bg-transparent px-2 py-2 text-xs text-[#faf3e6] placeholder:text-[#bfa682] outline-none"
-                      />
+                  <form onSubmit={handleNewsletter} className="mt-2">
+                    <div className="flex">
+                      <label htmlFor="footer-newsletter-email" className="sr-only">
+                        Email address for morning hills digest
+                      </label>
+                      <div className="flex min-w-0 flex-1 items-center border border-[#e5b85c]/40 bg-[#170e07] px-2.5">
+                        <Mail className="h-3.5 w-3.5 shrink-0 text-[#e5b85c]" aria-hidden="true" />
+                        <input
+                          id="footer-newsletter-email"
+                          name="email"
+                          type="email"
+                          autoComplete="email"
+                          required
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            if (errorMsg) setErrorMsg(null);
+                          }}
+                          placeholder="name@example.com"
+                          aria-invalid={errorMsg ? "true" : undefined}
+                          aria-describedby={errorMsg ? "footer-newsletter-error" : undefined}
+                          className="w-full min-w-0 bg-transparent px-2 py-2 text-base text-[#faf3e6] placeholder:text-[#bfa682] outline-none sm:text-xs"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="shrink-0 px-3.5 py-2 text-xs font-bold tracking-wider uppercase cursor-pointer disabled:opacity-60"
+                        style={{ backgroundColor: "#e5b85c", color: "#1b1209" }}
+                      >
+                        {submitting ? "Saving…" : "Join"}
+                      </button>
                     </div>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="px-3.5 py-2 text-xs font-bold tracking-wider uppercase cursor-pointer disabled:opacity-60"
-                      style={{ backgroundColor: "#e5b85c", color: "#1b1209" }}
-                    >
-                      {submitting ? "..." : "Join"}
-                    </button>
+                    {errorMsg && (
+                      <p
+                        id="footer-newsletter-error"
+                        role="alert"
+                        className="mt-1.5 text-xs text-[#fca5a5]"
+                      >
+                        {errorMsg}
+                      </p>
+                    )}
                   </form>
                 )}
               </div>

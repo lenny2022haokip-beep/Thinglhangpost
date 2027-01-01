@@ -1392,42 +1392,51 @@ export default function AdminDashboardPage() {
     id: string,
     status: ReaderSubscription["status"]
   ) => {
+    const previous = subscriptions;
     setSubscriptions((prev) => prev.map((s) => (s.id === id ? { ...s, status } : s)));
     const supabase = getSupabaseClient();
     if (supabase) {
-      await supabase.from("subscriptions").update({ status }).eq("id", id);
+      const { error } = await supabase.from("subscriptions").update({ status }).eq("id", id);
+      if (error) {
+        setSubscriptions(previous);
+        setStatusMessage(`Error: Unable to update pass status. ${error.message}`);
+        return;
+      }
     }
+    setStatusMessage(`Pass status updated to ${status.replace(/_/g, " ")}.`);
   };
 
   const tabs: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
-    { id: "whatsapp", label: "WhatsApp Intake", icon: <MessageSquare className="h-4 w-4" /> },
-    { id: "article", label: "Newsroom", icon: <FilePlus2 className="h-4 w-4" /> },
-    { id: "sahei", label: "Sahei Magazine", icon: <BookOpen className="h-4 w-4" /> },
-    { id: "sports", label: "Sports Desk", icon: <Trophy className="h-4 w-4" /> },
-    { id: "jobs", label: "Local Jobs", icon: <Briefcase className="h-4 w-4" /> },
-    { id: "schemes", label: "Govt Schemes", icon: <Landmark className="h-4 w-4" /> },
-    { id: "weather", label: "Weather", icon: <CloudSun className="h-4 w-4" /> },
-    { id: "ads", label: "Local Ads", icon: <Megaphone className="h-4 w-4" /> },
-    { id: "audio", label: "Audio", icon: <Headphones className="h-4 w-4" /> },
+    { id: "whatsapp", label: "WhatsApp Intake", icon: <MessageSquare className="h-4 w-4" aria-hidden="true" /> },
+    { id: "article", label: "Newsroom", icon: <FilePlus2 className="h-4 w-4" aria-hidden="true" /> },
+    { id: "sahei", label: "Sahei Magazine", icon: <BookOpen className="h-4 w-4" aria-hidden="true" /> },
+    { id: "sports", label: "Sports Desk", icon: <Trophy className="h-4 w-4" aria-hidden="true" /> },
+    { id: "jobs", label: "Local Jobs", icon: <Briefcase className="h-4 w-4" aria-hidden="true" /> },
+    { id: "schemes", label: "Govt Schemes", icon: <Landmark className="h-4 w-4" aria-hidden="true" /> },
+    { id: "weather", label: "Weather", icon: <CloudSun className="h-4 w-4" aria-hidden="true" /> },
+    { id: "ads", label: "Local Ads", icon: <Megaphone className="h-4 w-4" aria-hidden="true" /> },
+    { id: "audio", label: "Audio", icon: <Headphones className="h-4 w-4" aria-hidden="true" /> },
     {
       id: "subscriptions",
       label: `Passes (${subscriptions.length})`,
-      icon: <Crown className="h-4 w-4" />,
+      icon: <Crown className="h-4 w-4" aria-hidden="true" />,
     },
   ];
+
+  const isStatusError = Boolean(statusMessage && /^error\b/i.test(statusMessage.trim()));
 
   return (
     <div className="min-h-screen overflow-x-hidden">
       <MastheadHeader breakingArticles={[]} />
 
-      <main className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
+      <main id="main-content" className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
             className="font-sans-ui inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase hover:underline"
             style={{ color: "var(--ink)" }}
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Front Page
           </Link>
 
@@ -1440,7 +1449,7 @@ export default function AdminDashboardPage() {
                 color: "var(--ink)",
               }}
             >
-              <Database className="h-3.5 w-3.5" style={{ color: "var(--red)" }} />
+              <Database className="h-3.5 w-3.5" style={{ color: "var(--red)" }} aria-hidden="true" />
               {isSupabaseConfigured
                 ? "Supabase Connected"
                 : "Local Preview Mode (Instant Browser Sync)"}
@@ -1460,12 +1469,14 @@ export default function AdminDashboardPage() {
               Editorial Desk &amp; Multi-Section CMS
             </h1>
             <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
-              Ingest directly from your WhatsApp Reporters Group or publish straight to any section
-              of Thinglhang Post.
+              Ingest directly from your WhatsApp/Telegram bot queue or publish straight to any
+              section of Thinglhang Post.
             </p>
 
             {/* Section Tabs */}
             <div
+              role="tablist"
+              aria-label="Editorial desk sections"
               className="font-sans-ui mt-6 flex flex-wrap gap-2 border-b pb-3"
               style={{ borderColor: "var(--border)" }}
             >
@@ -1475,8 +1486,13 @@ export default function AdminDashboardPage() {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className="flex items-center gap-1.5 border px-3 py-2 text-xs font-bold uppercase cursor-pointer"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      setStatusMessage(null);
+                    }}
+                    className="flex min-h-[38px] items-center gap-1.5 border px-3 py-2 text-xs font-bold uppercase tabular-nums transition-colors cursor-pointer"
                     style={{
                       backgroundColor: active ? "var(--ink)" : "transparent",
                       borderColor: active ? "var(--ink)" : "var(--border-dark)",
@@ -1490,18 +1506,27 @@ export default function AdminDashboardPage() {
               })}
             </div>
 
-            {statusMessage && (
-              <div
-                className="font-sans-ui mt-4 border px-4 py-2.5 text-xs font-semibold"
-                style={{
-                  backgroundColor: "var(--gold-pale)",
-                  borderColor: "var(--gold)",
-                  color: "#1b1209",
-                }}
-              >
-                {statusMessage}
-              </div>
-            )}
+            <div
+              role={isStatusError ? "alert" : "status"}
+              aria-live={isStatusError ? "assertive" : "polite"}
+              aria-atomic="true"
+              className={
+                statusMessage
+                  ? "font-sans-ui mt-4 border px-4 py-2.5 text-xs font-semibold"
+                  : "sr-only"
+              }
+              style={
+                statusMessage
+                  ? {
+                      backgroundColor: isStatusError ? "#fdf2f2" : "var(--gold-pale)",
+                      borderColor: isStatusError ? "var(--red)" : "var(--gold)",
+                      color: isStatusError ? "var(--red)" : "#1b1209",
+                    }
+                  : undefined
+              }
+            >
+              {statusMessage || ""}
+            </div>
 
             {activeTab === "whatsapp" && (
               <WhatsAppIntakeTab onPublishFromWhatsApp={handlePublishFromWhatsApp} />

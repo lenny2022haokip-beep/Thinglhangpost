@@ -56,12 +56,13 @@ export function AdminExistingList({
             className="font-sans-ui flex items-center gap-2 border px-3 py-1.5 text-xs"
             style={{ backgroundColor: "var(--paper)", borderColor: "var(--border-dark)" }}
           >
-            <Search className="h-3.5 w-3.5" style={{ color: "var(--muted)" }} />
+            <Search className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--muted)" }} aria-hidden="true" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter existing items..."
+              placeholder="Filter existing items…"
+              aria-label="Filter existing items"
               className="w-48 bg-transparent outline-none sm:w-64"
               style={{ color: "var(--ink)" }}
             />
@@ -69,10 +70,10 @@ export function AdminExistingList({
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="cursor-pointer"
-                title="Clear filter"
+                className="cursor-pointer p-0.5"
+                aria-label="Clear filter"
               >
-                <X className="h-3 w-3" style={{ color: "var(--muted)" }} />
+                <X className="h-3 w-3" style={{ color: "var(--muted)" }} aria-hidden="true" />
               </button>
             )}
           </div>

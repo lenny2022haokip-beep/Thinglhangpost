@@ -104,7 +104,7 @@ export function SaheiMagazineClient({ issues, localAds }: SaheiMagazineClientPro
                     key={iss.id}
                     type="button"
                     onClick={() => setSelectedIssueId(iss.id)}
-                    className="group flex items-start gap-4 border p-3.5 text-left transition-all cursor-pointer"
+                    className="group flex items-start gap-4 border p-3.5 text-left transition-colors cursor-pointer"
                     style={{
                       backgroundColor: active ? "#332112" : "rgba(255,255,255,0.03)",
                       borderColor: active ? "#e5b85c" : "rgba(229, 184, 92, 0.28)",

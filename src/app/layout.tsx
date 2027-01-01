@@ -1,6 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { NewsPreferencesProvider } from "@/context/NewsPreferencesContext";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#21150b",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -42,6 +49,17 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen antialiased pb-20 md:pb-0">
+        <a
+          href="#main-content"
+          className="font-sans-ui sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:border-2 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:uppercase focus:shadow-lg"
+          style={{
+            backgroundColor: "var(--nav-bg)",
+            borderColor: "var(--gold-bright)",
+            color: "var(--cream)",
+          }}
+        >
+          Skip to main content
+        </a>
         <NewsPreferencesProvider>{children}</NewsPreferencesProvider>
       </body>
     </html>

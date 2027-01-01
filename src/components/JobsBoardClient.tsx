@@ -284,24 +284,33 @@ export function JobsBoardClient({ initialJobs, localAds }: JobsBoardClientProps)
 
       {/* Apply / Employer Contact Modal */}
       {selectedJob && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedJob(null);
+          }}
+        >
           <div
-            className="relative w-full max-w-lg border-t-4 p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="job-modal-title"
+            className="overscroll-contain relative max-h-[90dvh] w-full max-w-lg overflow-y-auto border-t-4 p-6"
             style={{ backgroundColor: "var(--cream)", borderColor: "var(--red)" }}
           >
             <button
               type="button"
               onClick={() => setSelectedJob(null)}
+              aria-label="Close job application dialog"
               className="absolute top-3 right-3 p-1.5 cursor-pointer"
               style={{ color: "var(--ink)" }}
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
             <span className="font-sans-ui text-[11px] font-bold uppercase" style={{ color: "var(--red)" }}>
               {selectedJob.district} • {selectedJob.job_type}
             </span>
-            <h2 className="font-display mt-1 text-2xl font-black" style={{ color: "var(--ink)" }}>
+            <h2 id="job-modal-title" className="font-display mt-1 pr-8 text-2xl font-black" style={{ color: "var(--ink)" }}>
               {selectedJob.title_en}
             </h2>
             <p className="font-sans-ui mt-1 text-xs font-semibold" style={{ color: "var(--muted)" }}>

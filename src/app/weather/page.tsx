@@ -135,7 +135,7 @@ export default function WeatherChannelPage() {
     <div className="min-h-screen overflow-x-hidden">
       <MastheadHeader breakingArticles={[]} />
 
-      <main className="mx-auto max-w-6xl space-y-7 px-4 py-6 md:px-6 md:py-8">
+      <main id="main-content" className="mx-auto max-w-6xl space-y-7 px-4 py-6 md:px-6 md:py-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
@@ -178,8 +178,9 @@ export default function WeatherChannelPage() {
                   <button
                     key={d.slug}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setSelectedSlug(d.slug)}
-                    className="border p-4 text-left transition-all cursor-pointer"
+                    className="border p-4 text-left transition-colors cursor-pointer"
                     style={{
                       backgroundColor: active ? "#332112" : "rgba(255,255,255,0.04)",
                       borderColor: active ? "#e5b85c" : "rgba(229,184,92,0.28)",

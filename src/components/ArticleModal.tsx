@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Bookmark, Clock, Copy, Crown, ExternalLink, Share2, X } from "lucide-react";
 import type { Article } from "@/types/news";
@@ -21,6 +21,16 @@ export function ArticleModal({ article, onClose, onOpenQuoteCard }: ArticleModal
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [readProgress, setReadProgress] = useState(0);
 
+  useEffect(() => {
+    if (!article) return;
+    setReadProgress(0);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [article, onClose]);
+
   if (!article) return null;
 
   const isSaved = savedIds.includes(article.id);
@@ -36,25 +46,33 @@ export function ArticleModal({ article, onClose, onOpenQuoteCard }: ArticleModal
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-6">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 sm:p-6"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="article-modal-title"
         className="relative flex h-[100dvh] w-full flex-col overflow-hidden border-t-4 shadow-2xl sm:h-auto sm:max-h-[90vh] sm:max-w-3xl"
         style={{ backgroundColor: "var(--cream)", borderColor: "var(--red)" }}
       >
         {/* Reading Progress Bar */}
-        <div className="h-1 w-full" style={{ backgroundColor: "var(--paper-dark)" }}>
+        <div className="h-1 w-full" style={{ backgroundColor: "var(--paper-dark)" }} aria-hidden="true">
           <div
-            className="h-full transition-all duration-150"
+            className="h-full transition-[width] duration-150 ease-out"
             style={{ width: `${readProgress}%`, backgroundColor: "var(--gold)" }}
           />
         </div>
 
         {/* Top Bar */}
         <div
-          className="font-sans-ui flex items-center justify-between border-b px-5 py-3"
+          className="font-sans-ui flex items-center justify-between gap-2 border-b px-4 py-3 sm:px-5"
           style={{ borderColor: "var(--border)" }}
         >
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-semibold uppercase">
             <span
               className="px-2 py-0.5 text-white"
               style={{ backgroundColor: "var(--red)" }}
@@ -74,20 +92,20 @@ export function ArticleModal({ article, onClose, onOpenQuoteCard }: ArticleModal
                 className="inline-flex items-center gap-1 px-2 py-0.5"
                 style={{ backgroundColor: "var(--gold-pale)", color: "#1a1208" }}
               >
-                <Crown className="h-3 w-3" />
+                <Crown className="h-3 w-3" aria-hidden="true" />
                 Subscriber
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href={`/article/${article.slug}`}
-              className="flex items-center gap-1 border px-2.5 py-1 text-xs font-semibold uppercase"
+              className="flex min-h-[34px] items-center gap-1 border px-2.5 py-1 text-xs font-semibold uppercase"
               style={{ borderColor: "var(--border-dark)", color: "var(--ink)" }}
-              title="Open full page"
+              aria-label="Open full article page"
             >
-              <ExternalLink className="h-3.5 w-3.5" />
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Full Page</span>
             </Link>
 
@@ -103,20 +121,21 @@ export function ArticleModal({ article, onClose, onOpenQuoteCard }: ArticleModal
                   showToast("Open Full Page to copy URL");
                 }
               }}
-              className="flex items-center gap-1 border px-2.5 py-1 text-xs font-semibold uppercase cursor-pointer"
+              className="flex min-h-[34px] items-center gap-1 border px-2.5 py-1 text-xs font-semibold uppercase cursor-pointer"
               style={{ borderColor: "var(--border-dark)", color: "var(--ink)" }}
-              title="Copy link"
+              aria-label="Copy article link"
             >
-              <Copy className="h-3.5 w-3.5" />
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={() => onOpenQuoteCard(article)}
-              className="flex items-center gap-1 border px-2.5 py-1 text-xs font-semibold uppercase cursor-pointer"
+              className="flex min-h-[34px] items-center gap-1 border px-2.5 py-1 text-xs font-semibold uppercase cursor-pointer"
               style={{ borderColor: "var(--border-dark)", color: "var(--ink)" }}
+              aria-label={t.shareQuote}
             >
-              <Share2 className="h-3.5 w-3.5" />
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">{t.shareQuote}</span>
             </button>
 
@@ -126,37 +145,40 @@ export function ArticleModal({ article, onClose, onOpenQuoteCard }: ArticleModal
                 toggleSaveArticle(article.id);
                 showToast(isSaved ? "Removed from Saved" : "Saved to Reading List");
               }}
-              className="flex items-center gap-1 border px-2.5 py-1 text-xs font-semibold uppercase cursor-pointer"
+              className="flex min-h-[34px] items-center gap-1 border px-2.5 py-1 text-xs font-semibold uppercase cursor-pointer"
               style={{
                 borderColor: isSaved ? "var(--gold)" : "var(--border-dark)",
                 backgroundColor: isSaved ? "var(--gold-bright)" : "transparent",
                 color: "var(--ink)",
               }}
+              aria-pressed={isSaved}
+              aria-label={isSaved ? "Remove from saved articles" : "Save article"}
             >
-              <Bookmark className="h-3.5 w-3.5" />
+              <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">{isSaved ? "Saved" : "Save"}</span>
             </button>
 
             <button
               type="button"
               onClick={onClose}
-              className="p-1 cursor-pointer"
+              className="flex min-h-[34px] min-w-[34px] items-center justify-center p-1 cursor-pointer"
               style={{ color: "var(--ink)" }}
               aria-label="Close article"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         {/* Scrollable Article Content */}
-        <div ref={scrollRef} onScroll={handleScroll} className="overflow-y-auto px-6 py-6 sm:px-10">
-          <h1
+        <div ref={scrollRef} onScroll={handleScroll} className="overscroll-contain overflow-y-auto px-5 py-6 sm:px-10">
+          <h2
+            id="article-modal-title"
             className="font-display text-2xl leading-tight font-black sm:text-4xl"
             style={{ color: "var(--ink)" }}
           >
             {title}
-          </h1>
+          </h2>
 
           <p
             className="mt-3 border-l-3 pl-4 text-base italic"

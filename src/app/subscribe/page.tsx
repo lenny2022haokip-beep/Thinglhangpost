@@ -77,7 +77,7 @@ export default function SubscribePage() {
     <div className="min-h-screen overflow-x-hidden pb-20 md:pb-10">
       <MastheadHeader breakingArticles={[]} />
 
-      <main className="mx-auto max-w-5xl px-4 py-6 md:px-6 md:py-8">
+      <main id="main-content" className="mx-auto max-w-5xl px-4 py-6 md:px-6 md:py-8">
         <Link
           href="/"
           className="font-sans-ui mb-5 inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase hover:underline"
@@ -167,8 +167,9 @@ export default function SubscribePage() {
                 <button
                   key={plan.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedPlan(plan.id)}
-                  className="flex flex-col justify-between border-2 p-5 text-left transition-all cursor-pointer"
+                  className="flex flex-col justify-between border-2 p-5 text-left transition-colors cursor-pointer"
                   style={{
                     backgroundColor: isSelected ? "var(--paper)" : "var(--cream)",
                     borderColor: isSelected

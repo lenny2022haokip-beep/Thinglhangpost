@@ -59,7 +59,7 @@ export function ArticleDetailClient({
     <div className="min-h-screen overflow-x-hidden">
       <MastheadHeader breakingArticles={[]} />
 
-      <main className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
+      <main id="main-content" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"

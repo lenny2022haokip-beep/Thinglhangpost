@@ -30,6 +30,18 @@ const DISTRICT_KEYWORDS: [RegExp, ParsedWhatsAppDraft["district"]][] = [
   [/\b(chandel|pallel)\b|#chandel/i, "chandel"],
 ];
 
+function stripWhatsAppFormatting(text: string): string {
+  return text
+    .replace(/_\*([\s\S]*?)\*_/g, "$1")
+    .replace(/\*_([\s\S]*?)_\*/g, "$1")
+    .replace(/\*([^*\n]+)\*/g, "$1")
+    .replace(/(^|[\s(])_([^_\n]+)_(?=$|[\s.,!?;:)])/g, "$1$2")
+    .trim();
+}
+
+const BYLINE_DATE_REGEX =
+  /^([A-Za-z0-9\s.&'-]+?(?:Desk|Bureau|Network|Post|News|Team|Reporter))\s*\|\s*(.+)$/i;
+
 export function parseWhatsAppMessage(
   rawText: string,
   fallbackSender = "WhatsApp Reporter"
@@ -71,19 +83,38 @@ export function parseWhatsAppMessage(
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 
-  const lines = textWithoutTags
+  const rawLines = textWithoutTags
     .split("\n")
-    .map((l) => l.trim())
+    .map((l) => stripWhatsAppFormatting(l))
     .filter(Boolean);
 
-  const headline = (lines[0] || "Field Dispatch from the Hills").replace(/^\*+|\*+$/g, "");
-  const bodyLines = lines.slice(1);
+  const headline = rawLines[0] || "Field Dispatch from the Hills";
+  let restLines = rawLines.slice(1);
+
+  // Detect ZNN-style "News Desk | December 29, 2026" byline line near the top
+  // (either line 2 or line 3 when an italicized sub-headline is present).
+  let subhead = "";
+  const bylineIdx = restLines.slice(0, 2).findIndex((l) => BYLINE_DATE_REGEX.test(l));
+  if (bylineIdx !== -1) {
+    const bylineMatch = restLines[bylineIdx].match(BYLINE_DATE_REGEX);
+    if (bylineMatch && fallbackSender === "WhatsApp Reporter" && sender === fallbackSender) {
+      sender = bylineMatch[1].trim();
+    }
+    if (bylineIdx === 1) {
+      subhead = restLines[0];
+    }
+    restLines = restLines.slice(bylineIdx + 1);
+  }
+
+  const bodyLines = subhead ? [subhead, ...restLines] : restLines;
   const body =
     bodyLines.length > 0
       ? bodyLines.join("\n\n")
       : headline;
 
-  const firstSentence = body.split(/(?<=[.!?])\s+/)[0] || headline;
+  // Prefer the first full lead paragraph over a short sub-headline for excerpt
+  const excerptSource = restLines[0] || body;
+  const firstSentence = excerptSource.split(/(?<=[.!?])\s+/)[0] || headline;
   const excerpt =
     firstSentence.length > 180 ? `${firstSentence.slice(0, 177)}...` : firstSentence;
 

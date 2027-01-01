@@ -37,7 +37,7 @@ export default function DistributionPage() {
     <div className="min-h-screen overflow-x-hidden">
       <MastheadHeader breakingArticles={[]} />
 
-      <main className="mx-auto max-w-5xl px-4 py-6 md:px-6 md:py-8">
+      <main id="main-content" className="mx-auto max-w-5xl px-4 py-6 md:px-6 md:py-8">
         <Link
           href="/"
           className="font-sans-ui mb-5 inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase hover:underline"

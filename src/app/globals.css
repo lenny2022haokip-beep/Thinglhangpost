@@ -16,10 +16,14 @@
   --muted: #523c27;
   --nav-bg: #21150b;
   --ticker-bg: #7e1919;
+  --focus-ring: #8b1e1e;
+  --shadow-card: 0 1px 2px rgba(27, 18, 9, 0.06), 0 6px 18px rgba(27, 18, 9, 0.05);
+  --shadow-elevated: 0 8px 24px rgba(27, 18, 9, 0.14);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-block-start: 6rem;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -29,9 +33,42 @@ body {
   background-size: 24px 24px;
   color: var(--ink);
   font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-  font-size: 16.5px;
-  line-height: 1.72;
+  font-size: 1rem;
+  line-height: 1.65;
   overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--gold-pale);
+  color: var(--ink);
+}
+
+/* Global accessible focus ring so outline-none controls remain keyboard-visible */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+nav a:focus-visible,
+nav button:focus-visible,
+footer a:focus-visible,
+footer button:focus-visible,
+footer input:focus-visible {
+  outline-color: var(--gold-bright);
+}
+
+/* Prevent iOS Safari auto-zoom on inputs smaller than 16px */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 select option {
@@ -41,10 +78,27 @@ select option {
 
 .font-display {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  text-wrap: balance;
 }
 
 .font-sans-ui {
   font-family: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.editorial-card {
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+@media (hover: hover) {
+  .editorial-card:hover {
+    box-shadow: var(--shadow-elevated);
+    border-color: var(--border-dark);
+  }
 }
 
 .broadsheet-dropcap::first-letter {
@@ -70,11 +124,38 @@ select option {
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 40s linear infinite;
 }
 
-.animate-ticker:hover {
-  animation-play-state: paused;
+@media (prefers-reduced-motion: no-preference) {
+  .animate-ticker {
+    animation: ticker-scroll 40s linear infinite;
+  }
+
+  .animate-ticker:hover,
+  .animate-ticker:focus-within,
+  .animate-ticker.ticker-paused {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ticker {
+    overflow-x: auto;
+    width: auto;
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

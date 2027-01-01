@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bookmark, Crown, Globe } from "lucide-react";
+import { Bookmark, Crown, Globe, Pause, Play } from "lucide-react";
 import { useNewsPreferences } from "@/context/NewsPreferencesContext";
 import { UI_COPY } from "@/data/i18n";
 import type { Article } from "@/types/news";
@@ -23,13 +23,19 @@ export function MastheadHeader({
   const pathname = usePathname();
   const { lang, toggleLang, savedIds, hasPremiumAccess } = useNewsPreferences();
   const t = UI_COPY[lang];
+  const [tickerPaused, setTickerPaused] = useState(false);
+  const [formattedDate, setFormattedDate] = useState("");
 
-  const formattedDate = new Date().toLocaleDateString("en-IN", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  useEffect(() => {
+    setFormattedDate(
+      new Intl.DateTimeFormat("en-IN", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }).format(new Date())
+    );
+  }, []);
 
   const tickerItems =
     breakingArticles.length > 0 ? [...breakingArticles, ...breakingArticles] : [];
@@ -48,7 +54,11 @@ export function MastheadHeader({
               <p className="font-bold tracking-wider uppercase" style={{ color: "var(--ink)" }}>
                 Vol. IV • Hills Edition
               </p>
-              <p className="font-medium" style={{ color: "var(--muted)" }}>
+              <p
+                className="min-h-[16px] font-medium tabular-nums"
+                style={{ color: "var(--muted)" }}
+                suppressHydrationWarning
+              >
                 {formattedDate}
               </p>
             </div>
@@ -56,14 +66,15 @@ export function MastheadHeader({
             <button
               type="button"
               onClick={toggleLang}
-              className="flex items-center gap-1 rounded-sm border px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase md:hidden cursor-pointer"
+              aria-label={lang === "en" ? "Switch language to Thadou-Kuki" : "Switch language to English"}
+              className="flex min-h-[34px] items-center gap-1 rounded-sm border px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase md:hidden cursor-pointer"
               style={{
                 borderColor: lang === "kuki" ? "var(--red)" : "var(--border-dark)",
                 backgroundColor: lang === "kuki" ? "var(--red)" : "var(--paper)",
                 color: lang === "kuki" ? "#ffffff" : "var(--ink)",
               }}
             >
-              <Globe className="h-3 w-3" />
+              <Globe className="h-3 w-3" aria-hidden="true" />
               <span>{lang === "en" ? "Kuki" : "EN"}</span>
             </button>
           </div>
@@ -71,12 +82,12 @@ export function MastheadHeader({
           {/* Centered Broadsheet Nameplate */}
           <div className="text-center md:col-span-6">
             <Link href="/" className="inline-block">
-              <h1
-                className="font-display text-3xl leading-none font-black tracking-tight sm:text-5xl"
+              <span
+                className="font-display block text-3xl leading-none font-black tracking-tight sm:text-5xl"
                 style={{ color: "var(--ink)" }}
               >
                 Thinglhang <span style={{ color: "var(--red)" }}>Post</span>
-              </h1>
+              </span>
             </Link>
             <div className="mt-1 flex items-center justify-center gap-2">
               <span className="hidden h-px w-6 sm:inline-block" style={{ backgroundColor: "var(--gold)" }} />
@@ -98,9 +109,9 @@ export function MastheadHeader({
                 backgroundColor: lang === "kuki" ? "var(--red)" : "var(--paper)",
                 color: lang === "kuki" ? "#ffffff" : "var(--ink)",
               }}
-              title="Switch between English and Thadou-Kuki"
+              aria-label={lang === "en" ? "Switch language to Thadou-Kuki" : "Switch language to English"}
             >
-              <Globe className="h-3.5 w-3.5" />
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{lang === "en" ? "EN → Kuki" : "Kuki → EN"}</span>
             </button>
           </div>
@@ -112,13 +123,13 @@ export function MastheadHeader({
         />
       </div>
 
-      {/* Breaking Wire Ticker (Aligned inside max-w-6xl, never clips on left) */}
+      {/* Breaking Wire Ticker (Aligned inside max-w-6xl, pausable per WCAG 2.2.2) */}
       {tickerItems.length > 0 && (
         <div
           className="border-b"
           style={{ backgroundColor: "var(--ticker-bg)", borderColor: "#5e1111" }}
         >
-          <div className="mx-auto flex h-8 max-w-6xl items-center px-4 md:px-6">
+          <div className="mx-auto flex h-9 max-w-6xl items-center px-3 md:px-6">
             <div
               className="font-sans-ui z-10 flex h-full shrink-0 items-center px-3 text-[11px] font-bold tracking-widest uppercase"
               style={{ backgroundColor: "var(--gold-bright)", color: "#1b1209" }}
@@ -126,31 +137,56 @@ export function MastheadHeader({
               {t.breaking}
             </div>
             <div className="relative flex-1 overflow-hidden pl-4">
-              <div className="animate-ticker font-sans-ui text-xs font-medium">
-                {tickerItems.map((art, idx) => (
-                  <button
-                    key={`${art.id}-${idx}`}
-                    type="button"
-                    onClick={() => onSelectArticle?.(art)}
-                    className="mr-8 inline-flex items-center gap-2 whitespace-nowrap text-[#faf3e6] hover:underline cursor-pointer"
-                  >
-                    <span style={{ color: "var(--gold-bright)" }}>◆</span>
-                    <span>{pickLang(lang, art.title_en, art.title_kuki)}</span>
-                  </button>
-                ))}
+              <div
+                className={`animate-ticker font-sans-ui text-xs font-medium ${
+                  tickerPaused ? "ticker-paused" : ""
+                }`}
+              >
+                {tickerItems.map((art, idx) =>
+                  onSelectArticle ? (
+                    <button
+                      key={`${art.id}-${idx}`}
+                      type="button"
+                      onClick={() => onSelectArticle(art)}
+                      className="mr-8 inline-flex items-center gap-2 whitespace-nowrap text-[#faf3e6] hover:underline cursor-pointer"
+                    >
+                      <span style={{ color: "var(--gold-bright)" }} aria-hidden="true">◆</span>
+                      <span>{pickLang(lang, art.title_en, art.title_kuki)}</span>
+                    </button>
+                  ) : (
+                    <Link
+                      key={`${art.id}-${idx}`}
+                      href={`/article/${art.slug}`}
+                      className="mr-8 inline-flex items-center gap-2 whitespace-nowrap text-[#faf3e6] hover:underline"
+                    >
+                      <span style={{ color: "var(--gold-bright)" }} aria-hidden="true">◆</span>
+                      <span>{pickLang(lang, art.title_en, art.title_kuki)}</span>
+                    </Link>
+                  )
+                )}
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setTickerPaused((p) => !p)}
+              aria-pressed={tickerPaused}
+              aria-label={tickerPaused ? "Resume breaking news ticker" : "Pause breaking news ticker"}
+              className="ml-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-[#faf3e6]/40 text-[#faf3e6] transition-colors hover:bg-white/10 cursor-pointer"
+            >
+              {tickerPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+            </button>
           </div>
         </div>
       )}
 
       {/* Sticky Publication Nav Bar */}
       <nav
+        aria-label="Primary navigation"
         className="sticky top-0 z-40 h-11 border-b-2"
         style={{ backgroundColor: "var(--nav-bg)", borderColor: "var(--gold)" }}
       >
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-3 md:px-6">
-          <div className="flex h-full items-center gap-1 overflow-x-auto no-scrollbar">
+          <div className="flex h-full min-w-0 items-center gap-1 overflow-x-auto no-scrollbar">
             {[
               { href: "/", label: t.frontPage },
               { href: "/sahei", label: t.saheiMagazine },
@@ -166,6 +202,7 @@ export function MastheadHeader({
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={`font-sans-ui flex h-full shrink-0 items-center border-b-2 px-3 text-xs font-semibold tracking-widest uppercase transition-colors ${
                     active
                       ? "border-[#e5b85c] text-[#e5b85c]"
@@ -178,7 +215,7 @@ export function MastheadHeader({
             })}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 pl-2">
             {onOpenSaved && (
               <div className="hidden md:flex items-center">
                 <button
@@ -186,8 +223,8 @@ export function MastheadHeader({
                   onClick={onOpenSaved}
                   className="font-sans-ui flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-medium text-[#f5ecdb] transition-colors hover:bg-white/10 hover:text-[#e5b85c] cursor-pointer"
                 >
-                  <Bookmark className="h-3.5 w-3.5" />
-                  <span>
+                  <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="tabular-nums">
                     {t.saved} ({savedIds.length})
                   </span>
                 </button>
@@ -202,7 +239,7 @@ export function MastheadHeader({
                 color: hasPremiumAccess ? "#ffffff" : "#1b1209",
               }}
             >
-              <Crown className="h-3.5 w-3.5" />
+              <Crown className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{hasPremiumAccess ? "Active Pass" : t.subscribe}</span>
             </Link>
           </div>
